@@ -1,0 +1,87 @@
+Instalar el JDK y agregarlo al path global del windows
+---------------------------------------------------------------------
+Extensiones:
+
+-Extension Pack for Java (Java Extension Pack):
+
+Incluye varias extensiones útiles para Java (análisis de código, depuración, compilación).
+Microsoft recomienda usar este paquete junto con Maven para Java.
+
+-Maven for Java:
+
+Esta extensión proporciona soporte directo para Maven: crear proyectos con arquetipos, ejecutar objetivos (goals), explorar proyectos Maven, manejar dependencias en pom.xml, etc. 
+Visual Studio Code
+En la documentación de desarrollo con VS Code se menciona que con esta extensión puedes generar desde un arquetipo mediante el comando Maven: Create Maven Project. 
+Visual Studio Code
+
+-Project Manager for Java:
+Es una extensión oficial de Microsoft que agrega a VS Code la capacidad de manejar proyectos Java “de verdad”.
+ VS Code NO es un IDE de Java de fábrica, necesita extensiones.
+Esta extensión es una de las más importantes.
+----------------------------------------------
+Creación proyecto:
+Java: Create Java Project
+Maven
+maven-archetype-quickstart
+V1.4
+Es estable
+
+Funciona perfecto con Java 8 (tu versión actual)
+Tiene la estructura estándar moderna de Maven
+La mayoría de tutoriales y laboratorios la usan
+VS Code y Maven no dan errores con esta versión
+com.seleniumlab.practica
+com.(nombre).(algoque quieras poner)
+com.(id del grupo).(id artefacto)
+1.0-SNAPSHOT
+Y
+pom.xml
+src/
+  main/java/ (tu código Selenium)
+  test/java/ (si quieres test unitarios)
+-------------------------------------------------
+Dentro del pom.xl:
+-Se ajusta la versión del java(8)
+-Agregamos las dependencias:
+   <dependency>
+      <groupId>io.github.bonigarcia</groupId>
+      <artifactId>webdrivermanager</artifactId>
+      <version>5.5.1</version>
+  </dependency>
+  <dependency>
+      <groupId>org.seleniumhq.selenium</groupId>
+      <artifactId>selenium-java</artifactId>
+      <version>4.9.0</version>
+    </dependency>--> NO se usó porque no detectaba mi edge
+Se installa maven y se añade al path (bin.zip para windows)
+se ejecuta mvn clean install, para actualizar dependencias(terminal raiz del proyecto)
+--------------------------------------------
+Preparación( en caso de tener errores con la detección mediante el web driver)
+chrome://version (para verificar mi versión del navegador)(No compatible con Avast secure browser u 
+u opera)(edge)
+edge://version
+142.0.3595.53 (Compilación oficial) (64 bits)
+Se descarga el driver correspondiente y se coloca en una carpeta drivers
+https://developer.microsoft.com/en-us/microsoft-edge/tools/webdriver/?form=MA13LH#downloads
+---------------------------------------------------------
+Ejecución:
+Código en el main para automatizar(Explicado ahí mismo)
+se agrega el plugin al pom.xml: 
+    <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>exec-maven-plugin</artifactId>
+            <version>3.1.0</version>
+            <configuration>
+                <mainClass>com.seleniumlab.App</mainClass>
+
+        <plugin>
+        para ejecutar:
+        Desde la raíz del proyecto:
+mvn clean install para refrescar
+mvn compile para revisar que no haya errores
+mvn exec:java 
+------------------------
+Abre Microsoft Edge.
+Ve a la Microsoft Edge Add-ons Store: https://microsoftedge.microsoft.com/addons
+Busca SelectorHub(versión moderna del cropath)
+
