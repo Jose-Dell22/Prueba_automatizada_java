@@ -84,4 +84,4 @@ mvn exec:java
 Abre Microsoft Edge.
 Ve a la Microsoft Edge Add-ons Store: https://microsoftedge.microsoft.com/addons
 Busca SelectorHub(versión moderna del cropath)
-
+O en su defecto, usar la herramienta de inspeccionar
